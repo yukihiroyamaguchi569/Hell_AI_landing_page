@@ -24,6 +24,11 @@
         @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
         section[id] { scroll-margin-top: 1rem; }
         details > summary { cursor: pointer; }
+        #cta-bar { display: none; padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+        @media (max-width: 767px) {
+            #cta-bar.is-on { display: block; }
+            body { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+        }
     </style>
     <link rel="canonical" href="https://jigoku-ai.conect.llc/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -97,7 +102,7 @@
                     <p class="mt-auto"><span class="text-lg font-bold">1人 3,000円</span></p>
                 </div>
             </div>
-            <a href="#intro" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full text-lg font-bold inline-flex items-center">どんなゲームか見る ↓</a>
+            <a href="#intro" data-cta="hero-all" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full text-lg font-bold inline-flex items-center">どんなゲームか見る ↓</a>
         </section>
 
         <!-- 紹介動画 -->
@@ -347,6 +352,37 @@
             </div>
         </section>
 
+        <!-- よくある質問 -->
+        <section class="mb-16" id="faq">
+            <h2 class="text-3xl md:text-5xl font-bold mb-8 md:mb-12 text-center">よくある質問</h2>
+            <div class="max-w-4xl mx-auto space-y-4">
+                <details open class="bg-gray-900 rounded-lg p-5">
+                    <summary class="text-lg font-bold">ひとりでも参加できますか？</summary>
+                    <p class="mt-3 text-lg leading-relaxed">はい。ゲームは3人1組で、1〜2人で来た方は、ほかの参加者とチームを組みます。</p>
+                </details>
+                <details open class="bg-gray-900 rounded-lg p-5">
+                    <summary class="text-lg font-bold">ChatGPTを使ったことがなくても大丈夫ですか？</summary>
+                    <p class="mt-3 text-lg leading-relaxed">大丈夫です。AIを「ほとんど使っていない」人も、全員が「楽しかった」と答えています。</p>
+                </details>
+                <details open class="bg-gray-900 rounded-lg p-5">
+                    <summary class="text-lg font-bold">何を持っていけばいいですか？</summary>
+                    <p class="mt-3 text-lg leading-relaxed">チケットだけです。パソコンは主催者が用意します。</p>
+                </details>
+                <details open class="bg-gray-900 rounded-lg p-5">
+                    <summary class="text-lg font-bold">何歳から参加できますか？</summary>
+                    <p class="mt-3 text-lg leading-relaxed">中学生以上です。</p>
+                </details>
+                <details open class="bg-gray-900 rounded-lg p-5">
+                    <summary class="text-lg font-bold">どのくらい時間がかかりますか？</summary>
+                    <p class="mt-3 text-lg leading-relaxed">1時間45分です。受付は開始の15分前からです。</p>
+                </details>
+                <details open class="bg-gray-900 rounded-lg p-5">
+                    <summary class="text-lg font-bold">キャンセルできますか？</summary>
+                    <p class="mt-3 text-lg leading-relaxed">申し込み後のキャンセルはできません。主催者の都合で中止する場合は、参加費を全額返金します。</p>
+                </details>
+            </div>
+        </section>
+
         <!-- チケット -->
         <section class="text-center mb-16" id="tickets">
             <h2 class="text-3xl md:text-5xl font-bold mb-8 md:mb-12">チケット</h2>
@@ -358,7 +394,7 @@
                     <p class="text-gray-300">Q-Lounge NAGASAKI</p>
                     <p class="text-gray-300 mb-3">JR長崎駅直結</p>
                     <p class="mt-auto"><span class="text-lg font-bold">1人 3,000円</span><span class="text-gray-300 ml-3">定員12名</span></p>
-                    <a href="https://peatix.com/event/5264400" target="_blank" rel="noopener noreferrer" class="mt-5 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-lg font-bold flex items-center justify-center">長崎のチケットを見る<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewbox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></a>
+                    <a href="https://peatix.com/event/5264400" target="_blank" rel="noopener noreferrer" data-cta="tickets-長崎" class="mt-5 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-lg font-bold flex items-center justify-center">長崎のチケットを見る<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewbox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></a>
                 </div>
                 <div class="bg-gray-800 rounded-lg p-5 text-left flex flex-col">
                     <p class="flex items-center mb-3"><span class="text-2xl font-bold">北九州</span></p>
@@ -367,7 +403,7 @@
                     <p class="text-gray-300">ATOMica北九州（セントシティ7階）</p>
                     <p class="text-gray-300 mb-3">JR小倉駅直結</p>
                     <p class="mt-auto"><span class="text-lg font-bold">1人 3,000円</span><span class="text-gray-300 ml-3">定員12名</span></p>
-                    <a href="https://peatix.com/event/5307254" target="_blank" rel="noopener noreferrer" class="mt-5 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-lg font-bold flex items-center justify-center">北九州のチケットを見る<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewbox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></a>
+                    <a href="https://peatix.com/event/5307254" target="_blank" rel="noopener noreferrer" data-cta="tickets-北九州" class="mt-5 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-lg font-bold flex items-center justify-center">北九州のチケットを見る<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewbox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></a>
                 </div>
                 <div class="bg-gray-800 rounded-lg p-5 text-left flex flex-col">
                     <p class="flex items-center mb-3"><span class="text-2xl font-bold">名古屋</span><span class="ml-3 bg-red-600 text-white text-sm font-bold rounded px-2 py-1">初開催</span></p>
@@ -376,7 +412,7 @@
                     <p class="text-gray-300">ふれあい貸し会議室 名古屋さかえ</p>
                     <p class="text-gray-300 mb-3">JR名古屋駅 太閤通口から徒歩4分</p>
                     <p class="mt-auto"><span class="text-lg font-bold">1人 3,000円</span><span class="text-gray-300 ml-3">定員12名</span></p>
-                    <a href="https://peatix.com/event/5318930" target="_blank" rel="noopener noreferrer" class="mt-5 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-lg font-bold flex items-center justify-center">名古屋のチケットを見る<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewbox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></a>
+                    <a href="https://peatix.com/event/5318930" target="_blank" rel="noopener noreferrer" data-cta="tickets-名古屋" class="mt-5 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full text-lg font-bold flex items-center justify-center">名古屋のチケットを見る<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewbox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></a>
                 </div>
             </div>
             <p class="text-sm text-gray-300">お申し込みは、Peatix のページで受け付けています。</p>
@@ -487,5 +523,32 @@
             <a href="privacy-policy.html" class="block mt-2 text-lg text-white hover:text-red-500">プライバシーポリシー</a>
         </div>
     </footer>
+    <!-- スマホだけ: 1 画面ぶん読み進めたら出る帯 -->
+    <a id="cta-bar" href="#tickets" data-cta="bar-all" class="fixed bottom-0 inset-x-0 z-50 bg-red-600 text-white text-center text-lg font-bold pt-3 border-t border-red-800">開催日とチケットを見る</a>
+    <script>
+        (function () {
+            var bar = document.getElementById('cta-bar');
+            var tickets = document.getElementById('tickets');
+            var ticketsVisible = false;
+            function update() {
+                bar.classList.toggle('is-on', window.scrollY > window.innerHeight && !ticketsVisible);
+            }
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    ticketsVisible = entries[0].isIntersecting;
+                    update();
+                }).observe(tickets);
+            }
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+            // Record which button was pressed: data-cta="<location>-<city>".
+            document.addEventListener('click', function (e) {
+                var el = e.target.closest('[data-cta]');
+                if (!el || typeof gtag !== 'function') return;
+                var parts = el.getAttribute('data-cta').split('-');
+                gtag('event', 'cta_click', { cta_location: parts[0], cta_city: parts[1] || 'all' });
+            });
+        })();
+    </script>
 </body>
 </html>
