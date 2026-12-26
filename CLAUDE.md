@@ -32,12 +32,13 @@ python3 -m http.server 8000
 
 - **Tailwind CSS**: CDN 経由（v2.2.19）でロード。ビルドステップなし
 - **Google Fonts**: `Noto Sans JP` を `<link rel="preconnect">` + `<link>` タグで読み込み（`@import` は使わない）
-- **JavaScript**: 使用なし
+- **JavaScript**: `index.html` 内の短いスクリプトだけ（ライブラリなし）
 
 ## 画像について
 
 - ゲームプレイ・記念写真 → `images/` ディレクトリのローカルファイル
-- 鬼キャラクター・メインビジュアル → Vercel Blob Storage の外部URL（`hebbkx1anhila5yf.public.blob.vercel-storage.com`）
+- 鬼キャラクター・紹介動画 → `images/` のローカルファイル（`oni-*.jpg`、`intro.mp4`）
+- メインビジュアル → Vercel Blob Storage の外部URL（`hebbkx1anhila5yf.public.blob.vercel-storage.com`）
 - `images/ogp.jpg` がOGP・Twitterカード用の画像
 
 ## 各ページの共通パターン
