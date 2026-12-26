@@ -100,70 +100,57 @@
             <a href="#intro" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full text-lg font-bold inline-flex items-center">どんなゲームか見る ↓</a>
         </section>
 
-        
-
+        <!-- 紹介動画 -->
         <section class="text-center mb-16" id="intro">
-            <h2 class="text-3xl md:text-5xl font-bold mb-8 md:mb-12">オープニング動画</h2>
-            <div class="max-w-2xl mx-auto">
-                <div style="position: relative; padding-bottom: 56.25%;">
-                    <iframe 
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                        src="https://www.youtube.com/embed/7GPo2g97C60" 
-                        title="地獄のAI オープニング動画"
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
+            <h2 class="text-3xl md:text-5xl font-bold mb-8 md:mb-12">紹介動画</h2>
+            <div class="max-w-md mx-auto">
+                <video src="images/intro.mp4" poster="images/intro-poster.jpg" width="720" height="720"
+                       autoplay muted loop playsinline controls preload="metadata"
+                       aria-label="地獄のAI 紹介動画" class="w-full h-auto rounded-lg"></video>
             </div>
+            <script>
+                // Do not autoplay for visitors who asked for less motion.
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    var introVideo = document.querySelector('#intro video');
+                    introVideo.removeAttribute('autoplay');
+                    introVideo.pause();
+                }
+            </script>
         </section>
 
         <section class="text-center mb-16">
             <h2 class="text-3xl md:text-5xl font-bold mb-8 md:mb-12">地獄の鬼</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-                <div class="bg-gray-800 border-red-800 rounded-lg p-6 text-center">
-                    <div class="mb-4">
-                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E9%AC%BC%EF%BC%91-xYfRRpgv5UG4ljnMCI78mPo39eI0wS.jpg"
-                             alt="問鬼の面"
-                             width="80" height="80"
-                             loading="lazy"
-                             class="w-20 h-20 mx-auto object-cover rounded-lg">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-16">
+                <div class="bg-black border border-red-900 rounded-lg overflow-hidden text-center">
+                    <img src="images/oni-monki.jpg" alt="問鬼" width="640" height="640" loading="lazy" class="w-full h-auto">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-xl font-bold mb-1">問鬼</h3>
+                        <p class="font-bold mb-1">絶え間なく繰り出される質問</p>
+                        <p class="text-sm text-gray-400">容赦ない質問に耐え、勝利を掴め</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">問鬼：絶え間なく繰り出される質問</h3>
-                    <p class="text-gray-400">容赦ない質問に耐え、勝利を掴め</p>
                 </div>
-                <div class="bg-gray-800 border-red-800 rounded-lg p-6 text-center">
-                    <div class="mb-4">
-                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E9%AC%BC%E3%81%AE%E9%A1%942-dVvvgmRpbtp63uWlaU1n31dtVCopvl.jpg"
-                             alt="変わり鬼の面"
-                             width="80" height="80"
-                             loading="lazy"
-                             class="w-20 h-20 mx-auto object-cover rounded-lg">
+                <div class="bg-black border border-red-900 rounded-lg overflow-hidden text-center">
+                    <img src="images/oni-kawarioni.jpg" alt="変わり鬼" width="640" height="640" loading="lazy" class="w-full h-auto">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-xl font-bold mb-1">変わり鬼</h3>
+                        <p class="font-bold mb-1">歴史上の偉人に変身</p>
+                        <p class="text-sm text-gray-400">あなたの知恵と質問力が試される</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">変わり鬼：歴史上の偉人に変身</h3>
-                    <p class="text-gray-400">あなたの知恵と質問力が試される</p>
                 </div>
-                <div class="bg-gray-800 border-red-800 rounded-lg p-6 text-center">
-                    <div class="mb-4">
-                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E9%AC%BC%E3%81%AE%E9%A1%94%EF%BC%93-euBiZR687Wgo3NBVOiVbsEXAEb9Aao.jpg"
-                             alt="監禁鬼の面"
-                             width="80" height="80"
-                             loading="lazy"
-                             class="w-20 h-20 mx-auto object-cover rounded-lg">
+                <div class="bg-black border border-red-900 rounded-lg overflow-hidden text-center">
+                    <img src="images/oni-kankin.jpg" alt="監禁鬼" width="640" height="640" loading="lazy" class="w-full h-auto">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-xl font-bold mb-1">監禁鬼</h3>
+                        <p class="font-bold mb-1">個室に幽閉</p>
+                        <p class="text-sm text-gray-400">手がかりを見つけて部屋から脱出せよ</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">監禁鬼：個室に幽閉</h3>
-                    <p class="text-gray-400">手がかりを見つけて部屋から脱出せよ</p>
                 </div>
-                <div class="bg-gray-800 border-red-800 rounded-lg p-6 text-center">
-                    <div class="mb-4">
-                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E9%96%BB%E9%AD%94%E5%A4%A7%E7%8E%8B%E3%81%AE%E9%A1%94-wnJvpxck0YKVr44FHgXaGY5O2UZfHH.jpg"
-                             alt="閻魔大王の面"
-                             width="80" height="80"
-                             loading="lazy"
-                             class="w-20 h-20 mx-auto object-cover rounded-lg">
+                <div class="bg-black border border-red-900 rounded-lg overflow-hidden text-center">
+                    <img src="images/oni-emma.jpg" alt="閻魔大王" width="640" height="640" loading="lazy" class="w-full h-auto">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-xl font-bold mb-1">閻魔大王</h3>
+                        <p class="text-sm text-gray-400">生きている証を立てろ！</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">閻魔大王</h3>
-                    <p class="text-gray-400">生きている証を立てろ！</p>
                 </div>
             </div>
         </section>
@@ -190,6 +177,22 @@
                 <p class="text-lg leading-relaxed">
                     ゲーム終了後は謎解きの解説もあります。ゲームを楽しむだけでなく、生成系AIのプロンプトの作り方も学べます！
                 </p>
+            </div>
+        </section>
+
+        <section class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-8">オープニング動画</h2>
+            <div class="max-w-2xl mx-auto">
+                <div style="position: relative; padding-bottom: 56.25%;">
+                    <iframe 
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                        src="https://www.youtube.com/embed/7GPo2g97C60" 
+                        title="地獄のAI オープニング動画"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
             </div>
         </section>
 
